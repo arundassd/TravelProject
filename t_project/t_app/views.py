@@ -1,0 +1,11 @@
+from django.shortcuts import render
+from django.http import HttpResponse
+from django.template import loader
+from .models import Place,Team
+
+# Create your views here.
+def index(request):
+    obj = Place.objects.all()
+    team_obj = Team.objects.all()
+    return render(request,"index.html",{'result':obj,
+                             'team_result': team_obj})
